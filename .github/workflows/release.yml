@@ -9,7 +9,7 @@ defaults:
   run:
     shell: bash --noprofile --norc -CeEuo pipefail {0}
 env:
-  RUSTFLAGS: "-C opt-level=3 -C strip=symbols -C codegen-units=1 -C debuginfo=0 -C lto"
+  RUSTFLAGS: "-C opt-level=3 -C strip=symbols -C codegen-units=1 -C debuginfo=0"
   CARGO_PROFILE_RELEASE_CODEGEN_UNITS: 1
   CARGO_PROFILE_RELEASE_DEBUG: false
   CARGO_PROFILE_RELEASE_OPT_LEVEL: 3
@@ -54,6 +54,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           target: ${{ matrix.target }}
           # RUSTFLAGS: ${{ matrix.RUSTFLAGS }}
-          RUSTFLAGS: "-C opt-level=3 -C strip=symbols -C lto -C codegen-units=1 -C debuginfo=0"
+          RUSTFLAGS: "-C opt-level=3 -C strip=symbols -C codegen-units=1 -C debuginfo=0"
           tag: nightly
           allowUpdates: true
